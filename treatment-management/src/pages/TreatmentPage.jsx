@@ -49,7 +49,7 @@ export default function TreatmentPage() {
             <Button
               variant="outline-danger"
               size="sm"
-              onClick={() => dispatch(removeTreatment(Number(t.id)))}
+              onClick={() => dispatch(removeTreatment(t.id))} // no Number()
             >
               Remove
             </Button>

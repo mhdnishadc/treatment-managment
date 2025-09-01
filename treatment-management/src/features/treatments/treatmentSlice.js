@@ -23,20 +23,20 @@ export const addTreatment = createAsyncThunk(
   }
 );
 
-// Remove treatment (ensure id is number)
 export const removeTreatment = createAsyncThunk(
   "treatments/remove",
   async (id, { rejectWithValue }) => {
     try {
-      const numericId = Number(id); // <-- convert id to number
-      await deleteTreatment(numericId);
-      return numericId; // return number for filtering
+      // Use id directly (string)
+      await deleteTreatment(id);
+      return id; // return string for filtering
     } catch (err) {
       const message = err.response?.data?.message || err.message || "Delete failed";
       return rejectWithValue(message);
     }
   }
 );
+
 
 const treatmentSlice = createSlice({
   name: "treatments",
